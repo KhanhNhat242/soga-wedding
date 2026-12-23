@@ -8,13 +8,20 @@ import { BookingLink } from '@/components/ui/BookingLink'
 import { buttonPrimary } from '@/components/ui/button-styles'
 import { ChevronIcon, CloseIcon } from '@/components/ui/icons'
 
-type Props = { collection: Collection; open: boolean; onClose: () => void }
+type Props = { collection: Collection; open: boolean; onClose: () => void; /** Ảnh hiện đầu tiên khi mở. */ startIndex?: number }
 
 /** Lookbook toàn màn hình cho 1 concept (F3). Native <dialog>: Esc để đóng, focus nằm trong dialog. */
-export function LookbookDialog({ collection, open, onClose }: Props) {
+export function LookbookDialog({ collection, open, onClose, startIndex = 0 }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(startIndex)
   const total = collection.gallery.length
+
+  // Mỗi lần mở: bắt đầu từ ảnh được chọn (điều chỉnh state ngay trong render, không cần effect).
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setIndex(startIndex)
+  }
 
   useEffect(() => {
     const dialog = ref.current

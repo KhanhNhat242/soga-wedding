@@ -23,7 +23,7 @@ export function ReelsGallery({ reels }: { reels: Reel[] }) {
           key={reel.title}
           data-reveal="up"
           style={revealDelay(i * 120)}
-          className={`w-[68%] shrink-0 snap-start sm:w-[44%] md:w-[36%] lg:w-auto ${i === 1 ? 'lg:translate-y-10' : ''}`}
+          className="w-[68%] shrink-0 snap-start sm:w-[44%] md:w-[36%] lg:w-auto"
         >
           <ReelCard
             reel={reel}

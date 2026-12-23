@@ -8,11 +8,33 @@ export type Photo = { src: string; alt: string; position?: string }
 export const hero = {
   eyebrow: 'Studio ảnh cưới tại Đà Nẵng',
   lead: 'SOGA khuyến khích các cặp đôi đặt lịch sớm, để giữ trọn ngày đẹp của hai bạn.',
-  image: {
-    src: '/images/hero/hero-concrete-silence.jpg',
-    alt: 'Cô dâu váy satin trắng ngà và chú rể vest nâu ngồi trên sofa da đen, tường xi măng có nắng xiên — concept Concrete Silence',
-    position: '50% 46%',
-  } satisfies Photo,
+  /** Ảnh nền toàn khung: cặp đôi nằm giữa ảnh nên giữ tâm 50% để mobile vẫn thấy rõ. */
+  background: {
+    src: '/images/hero/hero-cau-thang.jpg',
+    alt: 'Nhìn từ trên xuống cầu thang cổ hai nhánh, chú rể vest trắng nắm tay cô dâu voan ren dài bước lên bậc',
+    position: '50% 50%',
+    /** Từ 1024px: dời ảnh sang phải để cặp đôi nằm ở cột giữa, giữa chữ và 2 ảnh khung. */
+    positionLg: '44% 50%',
+  } satisfies Photo & { positionLg: string },
+  /** Hai ảnh khung trắng bên phải (desktop), mỗi ảnh một concept của BST. */
+  frames: [
+    {
+      concept: 'Lilac In Dreams',
+      photo: {
+        src: '/images/lilac/lilac-03.jpg',
+        alt: 'Chú rể vest đen nắm tay cô dâu cầm bó hoa tím, concept Lilac In Dreams',
+        position: '50% 30%',
+      },
+    },
+    {
+      concept: 'Concrete Silence',
+      photo: {
+        src: '/images/concrete/concrete-04.jpg',
+        alt: 'Chú rể vest nâu và cô dâu váy satin cười rạng rỡ trước tường xi măng, concept Concrete Silence',
+        position: '50% 30%',
+      },
+    },
+  ] satisfies { concept: Concept; photo: Photo }[],
 }
 
 /* ------------------------------------------------------------------ */
@@ -126,26 +148,41 @@ export const services: Service[] = [
 /* ------------------------------------------------------------------ */
 /* Tuxedo & Suit Lounge (F4)                                           */
 /* ------------------------------------------------------------------ */
+export type SuitFeature = { name: string; description: string; image: Photo }
+
 export const suitLounge = {
   eyebrow: 'Khu riêng cho chú rể',
   title: 'Tuxedo & Suit Lounge',
   body: 'Một không gian riêng để chú rể thử vest, tuxedo và phụ kiện, chọn trọn bộ cùng giày da cho ngày cưới.',
-  main: {
-    src: '/images/suit/suit-lounge-chu-re.jpg',
-    alt: 'Chú rể tuxedo trắng nơ đen đứng cạnh cô dâu váy ren',
-    position: '60% 30%',
-  } satisfies Photo,
-  detail: {
-    src: '/images/suit/tuxedo-trang.jpg',
-    alt: 'Áo tuxedo trắng ve sam trên ma-nơ-canh tại Suit Lounge',
-    position: '50% 30%',
-  } satisfies Photo,
-  categories: [
-    { name: 'Vest', image: { src: '/images/suit/vest.jpg', alt: 'Bộ vest nâu ba mảnh trên ma-nơ-canh', position: '50% 35%' } },
-    { name: 'Tuxedo', image: { src: '/images/suit/tuxedo.jpg', alt: 'Tuxedo nhung đen ve satin trên ma-nơ-canh', position: '50% 35%' } },
-    { name: 'Phụ kiện', image: { src: '/images/suit/phu-kien.jpg', alt: 'Gile đen, sơ mi trắng và cà vạt sọc', position: '50% 40%' } },
-    { name: 'Giày da', image: { src: '/images/suit/giay-da.jpg', alt: 'Chú rể mang giày da loafer ngồi trên sofa', position: '40% 88%' } },
-  ] satisfies { name: string; image: Photo }[],
+  /** Hàng 3 thẻ ảnh lớn: các nhóm Vest · Tuxedo · Phụ kiện · Giày da theo phiếu (REQUIREMENTS mục 6). Mô tả lấy từ chính ảnh. */
+  features: [
+    {
+      name: 'Tuxedo',
+      description: 'Tuxedo ve satin, từ nhung đen đến trắng ngà, cho lễ và tiệc cưới.',
+      image: { src: '/images/suit/tuxedo.jpg', alt: 'Tuxedo nhung đen ve satin, nơ đen trên ma-nơ-canh', position: '50% 35%' },
+    },
+    {
+      name: 'Vest',
+      description: 'Vest hai và ba mảnh, tông nâu, kem đến xám kẻ sọc.',
+      image: { src: '/images/suit/vest.jpg', alt: 'Bộ vest nâu ba mảnh trên ma-nơ-canh', position: '50% 35%' },
+    },
+    {
+      name: 'Phụ kiện & giày da',
+      description: 'Sơ mi, gile, cà vạt, nơ và giày da để hoàn thiện trọn bộ.',
+      image: { src: '/images/suit/phu-kien.jpg', alt: 'Gile đen, sơ mi trắng và cà vạt sọc', position: '50% 40%' },
+    },
+  ] satisfies SuitFeature[],
+  /** Dải ảnh dọc tự cuộn bên trái. */
+  strip: [
+    { src: '/images/suit/chu-re-tuxedo.jpg', alt: 'Chú rể tuxedo trắng nơ đen nâng ly bên bàn tiệc', position: '50% 25%' },
+    { src: '/images/reels/reel-suit-1.jpg', alt: 'Tuxedo trắng ve sam viền đen trên ma-nơ-canh', position: '50% 35%' },
+    { src: '/images/suit/giay-da.jpg', alt: 'Chú rể vest nâu, giày da loafer ngồi trên sofa da đen', position: '45% 50%' },
+    { src: '/images/reels/reel-suit-2.jpg', alt: 'Bộ vest màu kem cà vạt xám trên ma-nơ-canh', position: '50% 35%' },
+    { src: '/images/suit/suit-lounge-chu-re.jpg', alt: 'Chú rể tuxedo trắng nơ đen đứng cạnh cô dâu váy ren', position: '60% 30%' },
+    { src: '/images/suit/tuxedo-den.jpg', alt: 'Tuxedo đen hai hàng khuy ve satin trên ma-nơ-canh', position: '50% 35%' },
+    { src: '/images/reels/reel-suit-3.jpg', alt: 'Vest xám kẻ sọc, cà vạt đỏ đô và khăn cài túi', position: '50% 35%' },
+    { src: '/images/suit/tuxedo-trang.jpg', alt: 'Áo tuxedo trắng ve sam trên ma-nơ-canh tại Suit Lounge', position: '50% 30%' },
+  ] satisfies Photo[],
 }
 
 /* ------------------------------------------------------------------ */
@@ -201,31 +238,108 @@ export const reels: Reel[] = [
 /* Feedback dâu rể (F6)                                                */
 /* ------------------------------------------------------------------ */
 export type Testimonial = {
+  /** Tên hiển thị như trên Facebook. Không dùng ảnh đại diện (RULES R5: không lấy ảnh từ Facebook). */
+  name: string
+  /** Ngày đăng, dạng YYYY-MM-DD. */
+  date: string
+  /** Trích đoạn giữ nguyên lời khách; phần lược bỏ thay bằng "…", đã bỏ emoji (RULES R1). */
   quote: string
-  role: string
-  context: string
+  source: 'facebook'
   /** true = nội dung minh hoạ cho demo, PHẢI thay bằng feedback thật trước khi chạy chính thức (RULES R1). */
   sample: boolean
 }
 
+/**
+ * Đề xuất thật trên trang Facebook của SOGA (REQUIREMENTS mục 10), mới nhất trước.
+ * TODO(content): sale xác nhận khách đồng ý cho trích lên website.
+ */
 export const testimonials: Testimonial[] = [
   {
-    quote: 'Không gian tối giản, ekip nhẹ nhàng, ảnh ra đúng chất tạp chí mà hai đứa mong.',
-    role: 'Cô dâu',
-    context: 'Concrete Silence',
-    sample: true,
+    name: 'Yến Nguyễn',
+    date: '2026-10-24',
+    quote: 'Tui thích team này lắm nha, tui làm combo trọn gói bên này đấy… nhiệt tình 1000 điểm.',
+    source: 'facebook',
+    sample: false,
   },
   {
-    quote: 'Chồng mình mê khu Suit Lounge, chọn được bộ tuxedo vừa vặn mà không hề vội.',
-    role: 'Cô dâu',
-    context: 'Tuxedo & Suit Lounge',
-    sample: true,
+    name: 'Lê Thái Kim Xuân',
+    date: '2026-06-15',
+    quote:
+      'Vợ chồng anh chị cảm ơn cả team Soga rất nhiều vì đã đồng hành cùng anh chị từ lúc chụp prewedding đến tận ngày cưới. Cảm ơn mọi người đã luôn nhiệt tình hỗ trợ, chuẩn bị chu đáo và giúp vợ chồng anh chị có những bộ ảnh đẹp cùng diện mạo thật ưng ý.',
+    source: 'facebook',
+    sample: false,
   },
   {
-    quote: 'Tông tím nhạt rất dịu, ảnh nhìn mãi không chán. Cảm ơn SOGA thật nhiều.',
-    role: 'Chú rể',
-    context: 'Lilac In Dreams',
-    sample: true,
+    name: 'Gia Mẫn',
+    date: '2026-05-30',
+    quote:
+      'Từ váy cưới lộng lẫy, makeup xinh đẹp đúng mong muốn đến sự chăm sóc tận tâm của cả ekip đều khiến mình vô cùng hài lòng. Thành phẩm nhận được đẹp hơn cả mong đợi, lưu giữ trọn vẹn những khoảnh khắc đáng nhớ nhất. Rất đáng để các cặp đôi gửi gắm ngày trọng đại của mình.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Thanh Vân',
+    date: '2026-05-22',
+    quote:
+      'Em cảm ơn ekip đã hỗ trợ vợ chồng mình rất chu đáo, nhiệt tình trong suốt trong thời gian qua ạ. Thật sự rất hài lòng và biết ơn sự tận tâm của tiệm. Chúc tiệm SOGA ngày càng đông khách và luôn giữ được sự chuyên nghiệp, dễ thương như vậy ạ.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Nhi Ý Phan',
+    date: '2026-05-06',
+    quote:
+      'Tui ghiền mà tui làm trọn góiiii từ chụp pre, đám hỏi tới ngày cưới lun mèeee… Dàn ê kíp hùng hậu cực đỉnh lun mấy má, takecare cô dâu cực đỉnh lun trùiii.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Nguyễn Kiều Trinh',
+    date: '2026-04-25',
+    quote:
+      'Từ những buổi chụp đầu tiên đến ngày cưới chính thức, điều tụi mình cảm nhận rõ nhất chính là sự dễ thương và tận tâm trong từng chi tiết. Ekip không chỉ chụp ảnh, mà còn giúp tụi mình thoải mái, tự nhiên để mọi khoảnh khắc đều trở nên rất “đời” và rất thật… Cảm ơn vì đã ghi lại hành trình này theo một cách thật tinh tế và đầy cảm xúc.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Minh Phương',
+    date: '2026-03-27',
+    quote:
+      'Sau nhiều ngày tham khảo thì mình ưng vibe và màu ảnh bên Soga Wedding… Ban đầu hơi lo lắng vì sợ lên hình xấu và sợ makeup k hợp gu nhưng bất ngờ là chị makeup cho mình rất có gu và make rất xinh. Trong lúc chụp thì ekip cx rất nhiệt tình chỉnh dáng và tạo bầu không khí thoải mái cho vợ chồng mình tự nhiên hơn.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Thu Trieu Nguyen',
+    date: '2026-01-27',
+    quote:
+      'Mình rất hài lòng với dịch vụ ở đây. Nhân viên tư vấn kĩ giúp vợ chồng mình chọn được bộ váy phù hợp nhất. Váy sạch, đẹp, nhiều mẫu mới. Khi chụp hình ekip hướng dẫn tạo dáng tận tình, không khí vui vẻ ko bị gượng. Sẽ giới thiệu thêm cho bạn bè.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Julia Le',
+    date: '2026-01-27',
+    quote:
+      'Cực kì recommend SOGA cho dâu rể nào chuẩn bị đám cưới nha. Mẫu váy, vest ở đây thì bạt ngàn, tui thử chắc hai chục cái đầm luôn á, tại cái nào cũng xinh nên không biết chọn cái nào haha… À make up ở đây xinh xẻo, make xong ưng dã man, cưới xong không muốn tẩy trang luôn là biết rồi đó.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Uyên Phan',
+    date: '2026-01-24',
+    quote:
+      'Không chỉ là chụp một bộ ảnh mà team còn giúp mình lưu lại nhiều cảm xúc tuyệt vời… Dù chụp trong thời tiết nắng nóng nhưng team vẫn luôn giữ 100% năng lượng và đặc biệt hơn nữa là có chị Trinh tư vấn rất rất tận tình và chi tiết, luôn tạo điều kiện tốt nhất cho vợ chồng mình.',
+    source: 'facebook',
+    sample: false,
+  },
+  {
+    name: 'Trần Thị Ngọc Bích',
+    date: '2025-12-27',
+    quote:
+      'Trải nghiệm chụp hình Pre tại Soga vô cùng vui và cảm giác không bị ngượng vì ekip rất nhiệt tình và có tâm. Nếu được chọn lại mình vẫn chọn Soga Wedding nè.',
+    source: 'facebook',
+    sample: false,
   },
 ]
 

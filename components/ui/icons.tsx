@@ -70,3 +70,11 @@ export function ChevronIcon({ className = 'h-5 w-5', dir = 'right' }: IconProps 
     </svg>
   )
 }
+
+export function PauseIcon({ className = 'h-4 w-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+    </svg>
+  )
+}

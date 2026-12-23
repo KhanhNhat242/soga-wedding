@@ -12,8 +12,9 @@ const items = [
 ]
 
 /**
- * F2 — cụm nút liên hệ nổi. Trên mobile/tablet tự ẩn khi hero (đã có CTA riêng) hoặc form đặt lịch
- * đang hiển thị, để không che chữ và nút gửi form (RULES R6).
+ * F2 — cụm nút liên hệ nổi. Trên mobile/tablet tự ẩn khi hero (đã có CTA riêng), carousel Dịch vụ
+ * (ghim cả màn hình, có nút "Nhận tư vấn" riêng) hoặc form đặt lịch đang hiển thị,
+ * để không che chữ và nút gửi form (RULES R6).
  */
 export function FloatingContact() {
   const [hidden, setHidden] = useState(false)
@@ -21,6 +22,7 @@ export function FloatingContact() {
   useEffect(() => {
     const hero = document.getElementById('top')
     const form = document.getElementById(BOOKING_ANCHOR)
+    const services = document.getElementById('dich-vu')
     const mq = window.matchMedia('(min-width: 64rem)')
     const visible = new Map<Element, boolean>()
     const update = () => setHidden(!mq.matches && [...visible.values()].some(Boolean))
@@ -30,12 +32,18 @@ export function FloatingContact() {
     const formIo = new IntersectionObserver(([e]) => (visible.set(e.target, e.isIntersecting), update()), {
       threshold: 0.15,
     })
+    // Carousel Dịch vụ: chỉ tính khi section phủ dải giữa màn hình (đang ghim).
+    const servicesIo = new IntersectionObserver(([e]) => (visible.set(e.target, e.isIntersecting), update()), {
+      rootMargin: '-45% 0px -45% 0px',
+    })
     if (hero) heroIo.observe(hero)
     if (form) formIo.observe(form)
+    if (services) servicesIo.observe(services)
     mq.addEventListener('change', update)
     return () => {
       heroIo.disconnect()
       formIo.disconnect()
+      servicesIo.disconnect()
       mq.removeEventListener('change', update)
     }
   }, [])

@@ -39,7 +39,7 @@
 - **Màu:** chỉ dùng token trong REQUIREMENTS mục 7 (`ink`, `ivory`, `paper`, `cream`, `cement`, `cement-light`), khai báo trong `@theme` của `app/globals.css`.
   - **KHÔNG ĐƯỢC** dùng màu Tailwind mặc định (`blue-500`, `red-400`...) hay hex tuỳ tiện trong component.
   - **KHÔNG ĐƯỢC** dùng màu rực, gradient sặc sỡ hay neon.
-  - Ngoại lệ duy nhất: sắc lilac trầm, chỉ trong trang `lilac-in-dreams`.
+  - Ngoại lệ: sắc lilac trầm, chỉ trong trang `lilac-in-dreams`; token `echo` (#7DD3FC), chỉ cho bóng chữ EchoText của slogan hero; màu nội bộ của `components/ui/ReflectiveCard.tsx` (thẻ ảnh Booking, REQUIREMENTS mục 12).
 - **Chỉ giao diện sáng.** **KHÔNG ĐƯỢC** thêm dark mode. Phải xoá khối `prefers-color-scheme: dark` có sẵn từ template.
 - **Định hướng style** đã chốt ở REQUIREMENTS mục 7 (Editorial Grid + Minimalist Monochrome + Exaggerated Minimalism). Tiêu đề **KHÔNG ĐƯỢC** dùng letter-spacing âm (dấu tiếng Việt dễ chồng).
 - **Typography:**
@@ -51,7 +51,7 @@
 - **Bố cục:**
   - nhiều khoảng trắng, padding section rộng (gợi ý `py-24 md:py-32`);
   - ảnh lớn kiểu tạp chí, lưới so le;
-  - góc vuông hoặc bo rất nhẹ (≤ 4px);
+  - góc vuông hoặc bo rất nhẹ (≤ 4px); ngoại lệ: card feedback `#cam-nhan` bo 20px, avatar tròn (REQUIREMENTS mục 12); thẻ ReflectiveCard ở Booking bo 24px, có đổ bóng (REQUIREMENTS mục 12);
   - không đổ bóng đậm.
 - **Ảnh là nhân vật chính.** **KHÔNG ĐƯỢC** dùng icon minh hoạ màu mè, clip-art hay stock ảnh cưới Tây phương làm ảnh chính.
 - **Chống AI slop:** tuân theo danh sách "Chống AI slop" ở REQUIREMENTS mục 7. Mỗi chi tiết trang trí phải mang thông tin hoặc phục vụ thao tác; nếu chỉ để "trông giống tạp chí" thì bỏ.
@@ -67,6 +67,14 @@
 - **KHÔNG ĐƯỢC** dùng các hiệu ứng rườm rà: `flip`, nảy (bounce), xoay, parallax mạnh, chữ chạy, con trỏ chuột tuỳ biến, carousel tự chạy nhanh, hiệu ứng hạt hay pháo hoa.
   - Riêng `left`/`right` chỉ dùng tối đa một lần cho mỗi section.
   - **Đã chốt:** biến thể `flip` có sẵn trong CSS **không được dùng**.
+  - **Ngoại lệ đã chốt:** carousel Dịch vụ (`components/sections/ServicesCarousel.tsx`) dùng chuyển động gắn với thao tác cuộn (trượt ngang + phóng ảnh). Chỉ dùng `transform`/`opacity`, có điểm dừng ở mỗi dịch vụ, và chuyển thẳng không chuyển động khi `prefers-reduced-motion`. Không nhân rộng kiểu này sang section khác.
+  - **Ngoại lệ đã chốt:** thẻ BST dùng `components/ui/frosted-folder-lookbook.tsx`: bìa xoay quanh gáy (3D) chỉ khi người dùng bấm mở/đóng, lò xo giảm chấn tới hạn (không nảy), độ nghiêng theo chuột ≤ 4°. Không dùng kiểu xoay 3D này ở nơi khác.
+  - **Ngoại lệ đã chốt:** carousel Feedback (`components/testimonials/TestimonialsCarousel.tsx`) tự trôi **chậm** (một vòng ≥ 40s), dừng khi hover/focus, có nút tạm dừng và mũi tên, đứng yên khi `prefers-reduced-motion`. Card được hover phóng nhẹ (≤ 1.03).
+  - **Ngoại lệ đã chốt:** câu dẫn hero dùng `components/ui/ShinyText.tsx`: vệt sáng lướt qua chữ (chữ không di chuyển), ≥ 4s mỗi lượt, có nghỉ giữa các lượt, màu token `cement-light` → `ivory`. Không dùng cho chữ khác.
+  - **Ngoại lệ đã chốt:** slogan hero dùng `components/ui/EchoText.tsx` đúng cấu hình gốc React Bits (bóng chữ theo con trỏ, nổ khi bấm, blur, nét 800, tracking âm), xem REQUIREMENTS mục 12. Chỉ dùng cho slogan hero, không nhân rộng.
+  - **Ngoại lệ đã chốt:** ảnh trái Booking dùng `components/ui/ReflectiveCard.tsx` đúng cấu hình gốc React Bits (thẻ kim loại WebGL nghiêng 3D 12° và chói sáng theo con trỏ), xem REQUIREMENTS mục 12. Chỉ dùng ở đây, không nhân rộng.
+  - **Ngoại lệ đã chốt:** 2 ảnh khung ở hero trôi lên xuống nhẹ (≤ 8px, chu kỳ ≥ 6s, không xoay), đứng yên khi `prefers-reduced-motion`.
+  - **Ngoại lệ đã chốt:** dải ảnh Suit Lounge tự cuộn **chậm** (≥ 40s một vòng), dừng khi hover/focus, có nút tạm dừng, đứng yên khi `prefers-reduced-motion`. Thẻ ảnh giãn ngang khi hover (0.6-0.8s, easing mềm).
 - Thời lượng 0.3-1.6s, easing mềm. **PHẢI** tôn trọng `prefers-reduced-motion`. CSS hiện tại đã xử lý, phần mới thêm cũng phải làm theo.
 - **KHÔNG ĐƯỢC** thêm thư viện animation (framer-motion, GSAP...) nếu chưa ghi lý do vào REQUIREMENTS.
 
