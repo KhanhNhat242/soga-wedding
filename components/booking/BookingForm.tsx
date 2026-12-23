@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useState, useTransition } from 'react'
-import { DatePicker, Form, Input, Select } from 'antd'
+import { Checkbox, DatePicker, Form, Input, Select } from 'antd'
 import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
 import { submitBooking, type BookingInput } from '@/app/actions/booking'
-import { BOOKING_EVENT, CONCEPTS, NEEDS, isValidVnPhone, type BookingPrefill, type Concept, type Need } from '@/lib/booking'
+import { BOOKING_EVENT, CONCEPTS, CONSENT_ERROR, CONSENT_LABEL, NEEDS, isValidVnPhone, type BookingPrefill, type Concept, type Need } from '@/lib/booking'
 import { siteConfig } from '@/lib/site-config'
+import { nb } from '@/lib/text'
 import { buttonPrimary, buttonGhost } from '@/components/ui/button-styles'
 import { ArrowRight } from '@/components/ui/icons'
 
@@ -18,6 +19,7 @@ type Values = {
   appointmentDate?: Dayjs
   weddingDate?: Dayjs
   note?: string
+  consent?: boolean
   website?: string
 }
 
@@ -50,6 +52,7 @@ export function BookingForm() {
       appointmentDate: values.appointmentDate?.format('YYYY-MM-DD'),
       weddingDate: values.weddingDate?.format('YYYY-MM-DD'),
       note: values.note,
+      consent: values.consent === true,
       website: values.website,
     }
     startTransition(async () => {
@@ -161,6 +164,20 @@ export function BookingForm() {
 
       <Form.Item<Values> label="Ghi chú" name="note" rules={[{ max: 1000, message: 'Ghi chú tối đa 1000 ký tự.' }]}>
         <Input.TextArea variant="underlined" autoSize={{ minRows: 2, maxRows: 5 }} placeholder="Phong cách bạn thích, số người đi cùng…" />
+      </Form.Item>
+
+      <Form.Item<Values>
+        name="consent"
+        valuePropName="checked"
+        validateTrigger={['onChange', 'onSubmit']}
+        rules={[
+          {
+            validator: (_, v: boolean | undefined) =>
+              v ? Promise.resolve() : Promise.reject(new Error(CONSENT_ERROR)),
+          },
+        ]}
+      >
+        <Checkbox className="text-[0.9rem] leading-[1.6]">{nb(`${CONSENT_LABEL} *`)}</Checkbox>
       </Form.Item>
 
       {/* Honeypot chống spam — ẩn với người dùng thật */}

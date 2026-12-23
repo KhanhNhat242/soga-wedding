@@ -1,6 +1,6 @@
 'use server'
 
-import { CONCEPTS, NEEDS, isValidVnPhone, normalizePhone, type Concept, type Need } from '@/lib/booking'
+import { CONCEPTS, CONSENT_ERROR, NEEDS, isValidVnPhone, normalizePhone, type Concept, type Need } from '@/lib/booking'
 
 export type BookingInput = {
   name: string
@@ -10,6 +10,7 @@ export type BookingInput = {
   appointmentDate?: string // YYYY-MM-DD
   weddingDate?: string // YYYY-MM-DD
   note?: string
+  consent: boolean // bắt buộc true
   website?: string // honeypot — người thật để trống
 }
 
@@ -48,6 +49,7 @@ export async function submitBooking(input: BookingInput): Promise<BookingResult>
   }
   if (input.weddingDate && !ISO_DATE.test(input.weddingDate)) fieldErrors.weddingDate = 'Ngày cưới không hợp lệ.'
   if (note.length > 1000) fieldErrors.note = 'Ghi chú tối đa 1000 ký tự.'
+  if (input.consent !== true) fieldErrors.consent = CONSENT_ERROR
 
   if (Object.keys(fieldErrors).length > 0) {
     return { ok: false, message: 'Vui lòng kiểm tra lại thông tin.', fieldErrors }

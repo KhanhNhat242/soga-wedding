@@ -13,6 +13,10 @@ export const CONCEPTS = ['Lilac In Dreams', 'Concrete Silence', 'Chưa chọn'] 
 export type Need = (typeof NEEDS)[number]
 export type Concept = (typeof CONCEPTS)[number]
 
+/** Câu đồng ý liên hệ, bắt buộc tick trước khi gửi (REQUIREMENTS mục 8.1). */
+export const CONSENT_LABEL = 'Tôi đồng ý để SOGA liên hệ xác nhận lịch; thông tin được bảo mật.'
+export const CONSENT_ERROR = 'Vui lòng đồng ý để SOGA liên hệ xác nhận lịch.'
+
 export type BookingPrefill = { need?: Need; concept?: Concept }
 
 export const BOOKING_EVENT = 'soga:booking-prefill'
